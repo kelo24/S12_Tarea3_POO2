@@ -51,9 +51,7 @@ public class ClienteView {
                     int q = sc.nextInt();
                     
                     
-                    response = facade.registrarPedido(name, product, q);
-                    
-                    System.out.println(response);
+                    facade.registrarPedido(name, product, q);
                     
                     break;
                 case 2:

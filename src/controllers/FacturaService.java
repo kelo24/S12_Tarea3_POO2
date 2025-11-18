@@ -17,7 +17,7 @@ public class FacturaService {
         String response = adapter.registrarFactura(p, price);
         
         // avisar a los observers
-        notifyObserver(p);
+        notifyObservers(p);
         
         return response;
     }
@@ -28,7 +28,7 @@ public class FacturaService {
         observerCollection.add(observer);
     }
     
-    public void notifyObserver(Pedido p) {
+    public void notifyObservers(Pedido p) {
         
         for (Observer obs : observerCollection) {
             obs.update(p);

@@ -81,23 +81,23 @@ public class PedidoController {
         return numeros;
     }
     
-    public String register(Pedido p) {
+    public void register(Pedido p) {
         
         PedidoRepository pedidos = new PedidoRepository();
         
         String response = pedidos.registrarPedido(p);
         
-        return response;
+        System.out.println(response);
     }
     
-    public String generateTicket(Pedido p, ArrayList<Double> price) {
+    public void generateTicket(Pedido p, ArrayList<Double> price) {
         
         FacturaService newModule = new FacturaService();
         
         String factura = newModule.registrarFactura(p, price);
         p.adjuntarFactura(factura);
         
-        return factura;
+        System.out.println(factura);
     }
     
     public String obtenerPedidos() {

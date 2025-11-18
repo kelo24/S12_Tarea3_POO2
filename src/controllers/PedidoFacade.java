@@ -3,6 +3,7 @@ package controllers;
 import java.util.ArrayList;
 
 import controllers.PedidoController;
+import java.util.concurrent.CountDownLatch;
 import models.Pedido;
 import models.Producto;
 
@@ -16,14 +17,19 @@ public class PedidoFacade {
         this.pCon = new PedidoController();
     }
     
-    public String registrarPedido(String name, Producto producto, int q) {
+    public void registrarPedido(String name, Producto producto, int q) {
+        
+        // Latch para coordinar los pasos
+        CountDownLatch pedidoRegistrado = new CountDownLatch(1);
+        CountDownLatch facturaGenerada = new CountDownLatch(1);
+        
         
         String response = "";
         
         // Validación de stock
         if (!pCon.stockValidation(producto, q)) {
             response = "No hay suficiente stock para registrar el pedido.";
-            return response;
+            System.out.println(response);
         }
         
         // Cálculo de impuestos
@@ -34,14 +40,49 @@ public class PedidoFacade {
         pCon.registrarCliente(name);
         
         // Registro del pedido
+        // Hilo 1: registrarPedido
         Pedido p = new Pedido(name, producto, q);
-        response += pCon.register(p);
+        
+        Thread hiloRegistrar = new Thread(() -> {
+            try {
+                pCon.register(p);
+            } finally {
+                // avisar que terminó el paso 1
+                pedidoRegistrado.countDown();
+            }
+        });
         
         // Factura
-        String factura = pCon.generateTicket(p, price);
-        response += factura;
+        // Hilo 2: generateTicket (espera a que termine registrarPedido)
+        Thread hiloTicket = new Thread(() -> {
+            try {
+                // espera a que el hilo 1 termine
+                pedidoRegistrado.await();
+                pCon.generateTicket(p, price);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            } finally {
+                // avisar que terminó el paso 2
+                facturaGenerada.countDown();
+            }
+        });
         
-        return response;    
+        
+        // Hilo 3: notifyObservers (espera a que termine generateTicket)
+        Thread hiloNotify = new Thread(() -> {
+            try {
+                // espera a que el hilo 2 termine
+                facturaGenerada.await();
+                (new FacturaService()).notifyObservers(p); //notificar
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        });
+        
+        // arrancar los 3 hilos
+        hiloRegistrar.start();
+        hiloTicket.start();
+        hiloNotify.start();
     }
     
     public String obtenerPedidos() {
