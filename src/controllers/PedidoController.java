@@ -3,31 +3,37 @@ package controllers;
 
 import java.util.ArrayList;
 import java.util.Scanner;
+import models.Inventario;
 
 import models.Pedido;
 import models.PedidoRepository;
+import models.Producto;
 
 
 public class PedidoController {
     
-    // inicializa
-    public int basePrice = 20;
-    private int qInventory = 10;
+    // inicializa producto e inventario
+    Producto producto = new Producto("HighPads", 90);
+    Inventario inventario = new Inventario();
+
+    public PedidoController() {
+        inventario.registrarProducto(producto, 100);
+    }
     
     
-    public boolean stockValidation(int q) {
+    public boolean stockValidation(Producto producto, int q) {
         
         boolean response = false;
         
-        if (q <= qInventory) response = true;
+        if (q <= inventario.obtenerStock(producto)) response = true;
             
         return response;
     }
     
-    public ArrayList<Double> calcTaxes(int q) {
+    public ArrayList<Double> calcTaxes(Producto producto, int q) {
         
         // definicion de montos
-        double subtotal = basePrice * q;
+        double subtotal = producto.getPrecio() * q;
         double igv = 0;
         double total = 0;
         
