@@ -4,13 +4,13 @@ package models;
 public class Pedido {
     
     private String name;
-    private String product;
+    private Producto product;
     private int q;
     
     private String factura;
     
     // constructor
-    public Pedido(String name, String product, int q) {
+    public Pedido(String name, Producto product, int q) {
         this.name = name;
         this.product = product;
         this.q = q;
@@ -24,10 +24,10 @@ public class Pedido {
     public void setName(String name) {
         this.name = name;
     }
-    public String getProduct() {
+    public Producto getProduct() {
         return product;
     }
-    public void setProduct(String product) {
+    public void setProduct(Producto product) {
         this.product = product;
     }
     public int getQ() {

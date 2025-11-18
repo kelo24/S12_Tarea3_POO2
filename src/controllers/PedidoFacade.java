@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 import controllers.PedidoController;
 import models.Pedido;
+import models.Producto;
 
 
 public class PedidoFacade {
@@ -11,22 +12,22 @@ public class PedidoFacade {
     PedidoController pCon = new PedidoController();
     
     
-    public String registrarPedido(String name, String product, int q) {
+    public String registrarPedido(String name, Producto producto, int q) {
         
         String response = "";
         
         // Validación de stock
-        if (!pCon.stockValidation(q)) {
+        if (!pCon.stockValidation(producto, q)) {
             response = "No hay suficiente stock para registrar el pedido.";
             return response;
         }
         
         // Cálculo de impuestos
         int cantidad = q;
-        ArrayList<Double> price = pCon.calcTaxes(cantidad);
+        ArrayList<Double> price = pCon.calcTaxes(producto, cantidad);
         
         // Registro del pedido
-        Pedido p = new Pedido(name, product, q);
+        Pedido p = new Pedido(name, producto, q);
         response += pCon.register(p);
         
         // Factura
