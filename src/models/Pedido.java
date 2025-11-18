@@ -46,7 +46,9 @@ public class Pedido {
 
     @Override
     public String toString() {
-        return "Pedido{" + "name=" + name + ", product=" + product + ", q=" + q + ", factura=" + factura + '}';
+        return "Pedido{" + "name=" + name + ", product=" + product.getName() + ", q=" + q + ", factura=" + factura + '}';
     }
+
+    
     
 }

@@ -13,7 +13,7 @@ public class LegacyBillingSystem {
         ArrayList<String> facturaData = new ArrayList<>();
         
         facturaData.add(p.getName());
-        facturaData.add(p.getProduct());
+        facturaData.add(p.getProduct().getName());
         facturaData.add(Integer.toString(p.getQ()));
         
         facturaData.add(String.format("%.1f", subtotal));

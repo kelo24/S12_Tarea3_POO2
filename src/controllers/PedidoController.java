@@ -3,6 +3,7 @@ package controllers;
 
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.util.Set;
 import models.Inventario;
 
 import models.Pedido;
@@ -13,10 +14,12 @@ import models.Producto;
 public class PedidoController {
     
     // inicializa producto e inventario
-    Producto producto = new Producto("HighPads", 90);
-    Inventario inventario = new Inventario();
+    
+    Inventario inventario;
 
     public PedidoController() {
+        Producto producto = new Producto("HighPads", 90);
+        inventario = new Inventario();
         inventario.registrarProducto(producto, 100);
     }
     
@@ -41,7 +44,7 @@ public class PedidoController {
         Scanner sc = new Scanner(System.in);
         int option;
         do {
-            System.out.println("\nElige tu método de tributación:");
+            System.out.println("\nElige tu metodo de tributacion:");
             System.out.println("\n1. Con IGV 18%");
             System.out.println("2. Sin IGV 0%");
             
@@ -99,5 +102,23 @@ public class PedidoController {
         PedidoRepository pedidos = new PedidoRepository();
         
         return pedidos.obtenerPedidos();
+    }
+    
+    public void mostrarArrayListProductosToString() {
+        
+        ArrayList<Producto> productos = (new Inventario()).obtenerListaProductos();
+        int i = 1;
+        for (Producto p : productos) {
+            
+            System.out.println(i + ". " + p.getName());
+            i++;
+        }
+    }
+    
+    public Producto devolverProductoDeLista (int i) {
+        
+        ArrayList<Producto> productos = (new Inventario()).obtenerListaProductos();
+        
+        return productos.get(i);
     }
 }

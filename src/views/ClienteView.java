@@ -4,6 +4,7 @@ package views;
 import controllers.PedidoFacade;
 
 import java.util.Scanner;
+import models.Producto;
 
 /**
  *
@@ -36,12 +37,19 @@ public class ClienteView {
             switch (option) {
                 case 1:
                     
+                    // pregunta nombre
                     System.out.println("Nombre:");
                     String name = sc.nextLine();
-                    System.out.println("Producto:");
-                    String product = sc.nextLine();
+                    
+                    // elige producto de la lista existente
+                    System.out.println("Elige un producto:");
+                    facade.mostrarListaProductos();
+                    Producto product = facade.devolverProductoDeLista(sc.nextInt() - 1);
+                    
+                    // ingresa cantidad
                     System.out.println("Cantidad:");
                     int q = sc.nextInt();
+                    
                     
                     response = facade.registrarPedido(name, product, q);
                     
@@ -57,6 +65,10 @@ public class ClienteView {
                 case 3:
                     option = 0;
                     System.out.println("Sistema apagado.");
+                    break;
+                case 4:
+                    // crear producto
+                    
                     break;
                 default:
                     System.out.println("Función no existente. Vuelve a intentarlo.");

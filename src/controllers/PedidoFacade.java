@@ -9,8 +9,12 @@ import models.Producto;
 
 public class PedidoFacade {
     
-    PedidoController pCon = new PedidoController();
+    PedidoController pCon;
     
+    
+    public PedidoFacade() {
+        this.pCon = new PedidoController();
+    }
     
     public String registrarPedido(String name, Producto producto, int q) {
         
@@ -39,6 +43,16 @@ public class PedidoFacade {
     
     public String obtenerPedidos() {
         return pCon.obtenerPedidos();
+    }
+    
+    public void mostrarListaProductos() {
+        
+        pCon.mostrarArrayListProductosToString();
+    }
+    
+    public Producto devolverProductoDeLista(int i) {
+        
+        return pCon.devolverProductoDeLista(i);
     }
     
 }
