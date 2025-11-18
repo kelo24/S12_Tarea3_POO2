@@ -4,6 +4,7 @@ package controllers;
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.Set;
+import models.Clientes;
 import models.Inventario;
 
 import models.Pedido;
@@ -13,13 +14,13 @@ import models.Producto;
 
 public class PedidoController {
     
-    // inicializa producto e inventario
+    // inicializa producto, inventario y Clientes
+    Inventario inventario = new Inventario();
+    Clientes clientes = new Clientes();
     
-    Inventario inventario;
-
+    
     public PedidoController() {
         Producto producto = new Producto("HighPads", 90);
-        inventario = new Inventario();
         inventario.registrarProducto(producto, 100);
     }
     
@@ -120,5 +121,9 @@ public class PedidoController {
         ArrayList<Producto> productos = (new Inventario()).obtenerListaProductos();
         
         return productos.get(i);
+    }
+    
+    public void registrarCliente(String name) {
+        clientes.registrarCliente(name);
     }
 }

@@ -30,6 +30,9 @@ public class PedidoFacade {
         int cantidad = q;
         ArrayList<Double> price = pCon.calcTaxes(producto, cantidad);
         
+        // Registro del Cliente
+        pCon.registrarCliente(name);
+        
         // Registro del pedido
         Pedido p = new Pedido(name, producto, q);
         response += pCon.register(p);
