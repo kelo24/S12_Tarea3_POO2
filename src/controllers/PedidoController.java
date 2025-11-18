@@ -10,6 +10,7 @@ import models.PedidoRepository;
 
 public class PedidoController {
     
+    // inicializa
     public int basePrice = 20;
     private int qInventory = 10;
     
