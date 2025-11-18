@@ -1,6 +1,6 @@
 package main;
 
-import views.Cliente;
+import views.ClienteView;
 
 
 public class Main {
@@ -8,7 +8,7 @@ public class Main {
     
     public static void main(String[] args) {
         
-        Cliente c = new Cliente();
+        ClienteView c = new ClienteView();
         c.run();
     }
     

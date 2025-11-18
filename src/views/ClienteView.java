@@ -9,7 +9,7 @@ import java.util.Scanner;
  *
  * @author kelvincitopkmz
  */
-public class Cliente {
+public class ClienteView {
     
     
     public void run() {
